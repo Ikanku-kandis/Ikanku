@@ -1,0 +1,41 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Ikanku - Ikan Segar</title>
+<meta name="claude:search" content="Toko online ikan segar dengan daftar produk, harga, label diskon, dan keranjang belanja. Pembeli mengatur jumlah lalu mengirim pesanan lewat WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"/css/style.css") ?>">
+</head><body><div class="w">
+<header><strong style="font-size:19px"><span class="logo" role="img" aria-label="Ikanku"></span></strong><button id="open" aria-label="Buka keranjang" style="display:flex;gap:8px;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 13h11l3-9H6"/></svg><span id="n">0</span></button><button type="button" onclick="account()" aria-label="Masuk atau daftar" style="padding:10px;display:grid;place-items:center"><svg class="i" style="width:22px;height:22px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg></button></header>
+<p class="promo">🚚 <b id="promo" hidden>Promo: bebas ongkir!</b> Pengantaran pagi &amp; sore</p>
+<div class="utama">
+	<div class="teks"><p id="hi"></p><h1>Pesan hari ini, <em>ikan segar</em><br>langsung diantar</h1>
+	<p class="sub">Dari peternak langsung ke dapur Anda. Pilih ikannya, pesan di aplikasi, lalu tentukan waktu antar: 
+	<span class="waktu"> <b>pagi 09:00</b></span> atau <span class="waktu"> <b>sore 15:00</b></span></p>
+<div class="aksi"><a class="pilihikan" href="#g"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 13h11l3-9H6M9 20h.01M18 20h.01"/></svg>Pilih Ikan Sekarang</a><a class="wa" id="wa2" href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6zM9 8c0 4 3 7 7 7l1-2-3-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-3z"/></svg>Pesan via WhatsApp</a></div>
+<p class="jamin"><span>✓ Garansi Segar</span><span>✓ Pengiriman Cepat</span></p></div>
+<img class="gambar" src="img/hero.webp" width="626" height="384" alt="Ikan segar di atas es, langsung dipanen hari ini, bersama maskot iKanku"></div>
+<div class="stat3"><div><p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3"/></svg>Total Pengunjung</p><b id="jp"></b><small>Sudah mampir ke Ikanku</small></div>
+<div><p><span aria-hidden="true">🎣</span>Panen Saat Dipesan</p><b>100% Segar</b><small>Ikan diambil dari kolam setelah Anda pesan</small></div>
+<div class="antar"><p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>Pengantaran Berikutnya<span class="batas">Pesan sebelum pukul 19:00</span></p><b id="cd"></b><small id="jd"></small></div></div>
+<section aria-label="Rekomendasi"><h2 style="margin-top:24px;font-size:17px">⚡ Flash Sale..!</h2><p class="sub" style="font-size:13px">Diskon terbesar saat ini</p><div id="rec" class="grid"></div></section>
+<h2 style="margin-top:28px;font-size:17px">🐟 Katalog ikan segar</h2><main class="grid" id="g"></main>
+<footer class="tentang">
+<div class="galeri">
+	<div class="slider"><div id="foto" tabindex="0" aria-label="Galeri foto"></div>
+	<button type="button" class="geser kiri" aria-label="Foto sebelumnya" onclick="geser(-1)">‹</button>
+	<button type="button" class="geser kanan" aria-label="Foto berikutnya" onclick="geser(1)">›</button>
+	<span class="cap kiri">📸 Galeri Peternakan Ikanku</span><span class="cap kanan">🍃 100% Segar &amp; Alami</span>
+	<div id="titikfoto"></div></div></div>
+	
+<div class="isi"><p class="lencana">🐟 TENTANG KAMI</p><h2>Langsung Dari Peternak,<br>Sampai di Dapur Anda</h2>
+<p class="sub">iKanku menyediakan ikan segar berkualitas tinggi langsung dari kolam peternak pilihan. Kami pastikan ikan dipanen saat dipesan, dibersihkan dengan higienis, dan dikirim cepat langsung ke rumah Anda.</p>
+<div class="info3"><em>📍</em><div><b>Alamat Kolam &amp; Toko</b><address id="talamat"></address><a class="petalink" target="_blank" rel="noopener">↗ Buka di Maps</a></div></div>
+<div class="info3"><em><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg></em><div><b>Jadwal Pengantaran</b><span>Pagi: 09:00 WIB | Sore: 15:00 WIB</span><small>Pesan hari ini, langsung diantar</small></div></div>
+<div class="info3"><em><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></em><div><b>Hubungi Penjual</b><span id="ttelp"></span><small>Tanya stok &amp; pemesanan cepat</small></div></div>
+<div class="aksi2"><a class="wa" id="wa3" href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6zM9 8c0 4 3 7 7 7l1-2-3-1-1 1c-1.5-.5-2.5-1.5-3-3l1-1-1-3z"/></svg>Hubungi Penjual (WhatsApp)</a><a class="petalink lihat" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>Lihat Lokasi di Peta</a></div>
+<p class="jamin"><span>✓ Tangan Pertama • Higienis • Dijamin Segar</span></p></div></footer></div>
+<button id="fab" hidden onclick="document.getElementById('d').showModal()" aria-label="Buka keranjang"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 13h11l3-9H6M9 20h.01M18 20h.01"/></svg><b id="fn"></b><span id="ft"></span></button><dialog id="td"><div class="row"><h2 id="tt">Item baru</h2><button type="button" data-close aria-label="Tutup">✕</button></div><form id="tf" onsubmit="return false"><label id="drop"><img id="pv" alt="Pratinjau foto"><span>📷<br>Ketuk untuk pilih foto</span><input id="nf" type="file" accept="image/*" hidden></label><label>🏷️ Nama item<input id="nn" placeholder="Contoh: Ikan nila"></label><label>💰 Harga per kg (Rp)<input id="nh" type="number" min="0" inputmode="numeric" placeholder="25000"></label><label>🔖 Diskon (%)<input id="nk" type="number" min="0" max="90" inputmode="numeric" placeholder="0"></label><div class="duo"><label>📏 Ukuran<input id="nu" placeholder="15–20 cm"></label><label>🔢 Isi per kg<input id="ni" placeholder="4–5 ekor"></label></div><label>📝 Deskripsi<textarea id="nd" rows="3" placeholder="Ceritakan singkat ikannya"></textarea></label><button type="button" id="add">Simpan item</button></form></dialog>
+<dialog id="am"></dialog><nav class="nav"><button id="adm"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Admin</button><button id="acc"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>Akun</button><button id="hist"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg>Riwayat</button><a id="chat" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>Chat penjual</a></nav>
+<dialog id="pd"></dialog><dialog id="ad"></dialog>
+<dialog id="d"><div class="row"><h2>Keranjang</h2><button id="x" class="ic" aria-label="Tutup keranjang"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="list"></div></dialog>
+<dialog id="hd"><div class="row"><h2>🧾 Pesanan saya</h2><button id="hx" class="ic" aria-label="Tutup riwayat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><datalist id="sts"><option value="Menunggu konfirmasi"><option value="Sedang dikemas"><option value="Sedang diantar"><option value="Selesai"><option value="Dibatalkan"></datalist><div id="orders"></div></dialog>
+<script src="js/config.js"></script>
+<script src="js/boot.js"></script></body></html>
