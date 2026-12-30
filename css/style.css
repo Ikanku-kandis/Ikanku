@@ -519,3 +519,15 @@ footer.tentang .sub{font-size:14px;margin-bottom:16px}
 .tentang .jamin{margin-top:12px}
 @media(min-width:760px){footer.tentang{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.cap{font-size:10px;padding:4px 7px;bottom:8px}.cap.kiri{left:8px}.cap.kanan{right:8px}#titikfoto{bottom:32px}}
+
+/* Admin: Akun Login */
+.tabel{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tabel table{width:100%;border-collapse:collapse;font-size:13px}
+.tabel th,.tabel td{padding:10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.tabel td small{display:block;max-width:220px;white-space:normal;color:var(--mut)}
+.tabel tr:last-child td{border-bottom:0}
+#am .tabel select{width:110px}
+#am .pinbaru{display:flex;gap:6px;margin-top:6px}
+#am .pinbaru[hidden]{display:none}
+#am .pinbaru input{width:110px}
+#am #cari{margin:12px 0}

@@ -66,10 +66,9 @@ language plpgsql set search_path = ik, extensions, public as $$
 declare v_hp text := regexp_replace(regexp_replace(p_hp,'\D','','g'),'^62','0');
 begin
   if length(v_hp) < 9 or p_pin !~ '^\d{6}$' then raise exception 'Nomor HP atau PIN (6 angka) tidak benar'; end if;
-  delete from ik.admin;
-  insert into ik.admin(hp,pin_hash) values(v_hp, crypt(p_pin, gen_salt('bf')));
-  update ik.pembeli set level = case when hp = v_hp then 'admin' else 'user' end, token = null
-   where level = 'admin' or hp = v_hp;
+  insert into ik.admin(hp,pin_hash) values(v_hp, crypt(p_pin, gen_salt('bf')))
+    on conflict (hp) do update set pin_hash = excluded.pin_hash, gagal = 0, kunci = null;
+  update ik.pembeli set level = 'admin', token = null where hp = v_hp;
   return 'Admin diatur: ' || v_hp;
 end $$;
 
@@ -91,11 +90,11 @@ begin
 end $$;
 
 -- PIN admin. Mengembalikan pesan galat, atau null jika benar.
-create or replace function ik.cek_pin(p_pin text) returns text
+create or replace function ik.cek_pin(p_hp text, p_pin text) returns text
 language plpgsql set search_path = ik, extensions, public as $$
 declare a ik.admin;
 begin
-  select * into a from ik.admin limit 1 for update;
+  select * into a from ik.admin where hp = p_hp for update;
   if a.kunci > now() then return 'Terlalu banyak percobaan PIN. Coba lagi 15 menit lagi.'; end if;
   if coalesce(p_pin,'') = '' then return 'Masukkan PIN admin.'; end if;
   if crypt(p_pin, a.pin_hash) = a.pin_hash then
@@ -185,7 +184,7 @@ begin
     end if;
     if exists(select 1 from ik.pembeli where hp = v_hp) then return jsonb_build_object('pesan','Nomor sudah terdaftar. Pilih Masuk.'); end if;
     if exists(select 1 from ik.admin where hp = v_hp) then
-      galat := ik.cek_pin(d->>'pin');
+      galat := ik.cek_pin(v_hp, d->>'pin');
       if galat is not null then return jsonb_build_object('pesan',galat); end if;
     end if;
     insert into ik.pembeli(hp,nama,alamat,gps) values(v_hp,v_nama,v_al,v_gps) returning id into v_id;
@@ -195,7 +194,7 @@ begin
     select * into u from ik.pembeli where hp = v_hp;
     if not found then return jsonb_build_object('pesan','Nomor belum terdaftar. Pilih Daftar.'); end if;
     if exists(select 1 from ik.admin where hp = v_hp) then
-      galat := ik.cek_pin(d->>'pin');
+      galat := ik.cek_pin(v_hp, d->>'pin');
       if galat is not null then return jsonb_build_object('pesan',galat); end if;
     end if;
     return ik.masuk_(u.id, true);
@@ -240,6 +239,31 @@ begin
   end if;
 
   if not adm then return jsonb_build_object('pesan','Khusus admin.'); end if;
+
+  if a = 'akun' then
+    return jsonb_build_object('akun', (
+      select coalesce(jsonb_agg(jsonb_build_object(
+        'id', b.id, 'nama', b.nama, 'hp', b.hp, 'alamat', b.alamat, 'level', b.level, 'saya', b.id = me.id,
+        'daftar', to_char(b.dibuat at time zone 'Asia/Jakarta','DD-MM-YYYY'),
+        'login', (select to_char(max(r.masuk) at time zone 'Asia/Jakarta','DD-MM-YYYY HH24:MI')
+                    from ik.riwayat_login r where r.pembeli_id = b.id),
+        'pesanan', (select count(*) from ik.pesanan p2 where p2.data->>'hp' = b.hp)
+      ) order by b.id desc), '[]') from ik.pembeli b));
+  elsif a = 'level' then
+    select * into u from ik.pembeli where id = (d->>'id')::bigint;
+    if not found then return jsonb_build_object('pesan','Akun tidak ditemukan.'); end if;
+    if u.id = me.id then return jsonb_build_object('pesan','Level akun sendiri tidak bisa diubah.'); end if;
+    if d->>'level' = 'admin' then
+      if coalesce(d->>'pin','') !~ '^\d{6}$' then return jsonb_build_object('pesan','PIN admin harus 6 angka.'); end if;
+      perform ik.atur_admin(u.hp, d->>'pin');
+    elsif d->>'level' = 'user' then
+      delete from ik.admin where hp = u.hp;
+      update ik.pembeli set level = 'user', token = null where id = u.id;
+    else
+      return jsonb_build_object('pesan','Level tidak dikenal.');
+    end if;
+    return '{}';
+  end if;
 
   if a = 'status' then
     if not coalesce(d->>'st' = any(status), false) then return jsonb_build_object('pesan','Status tidak dikenal.'); end if;
